@@ -1,7 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="refresh" content="600">
 <title>AIミックス 南関</title><style>
 :root{--ground:#F4F3EF;--surface:#FFFFFF;--sunk:#ECEAE3;--ink:#1B1A17;--ink2:#5E5A52;--line:#DAD6CC;
 --accent:#0F6E6A;--accent-soft:#DDF0EE;--up:#B4560C;--up-soft:#FBEBD9;--down:#5E5A52;--bar:#0F6E6A;--bar2:#B9AFC2;
@@ -494,5 +493,15 @@ b.addEventListener('click',()=>upd(true));
 upd(false);setInterval(()=>{if(!document.hidden)upd(false);},90000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){upd(false);tick();}});
 })();
+// 再読み込みしたら一番上へ（#レース番号が付いていても外す）。自動の読み込み直し（AIミックス）のときは am-auto-y に残した位置のまま
+(()=>{
+try{history.scrollRestoration='manual'}catch(e){}
+const nav=performance.getEntriesByType('navigation')[0];let y=null;
+try{y=sessionStorage.getItem('am-auto-y');sessionStorage.removeItem('am-auto-y')}catch(e){}
+if(y===null&&!(nav&&nav.type==='reload'))return;
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+const go=()=>scrollTo(0,y===null?0:+y);
+go();addEventListener('load',()=>{go();requestAnimationFrame(go);});
+})();
 </script><script>(function(){function f(){document.querySelectorAll('.hs tbody tr').forEach(function(tr){var e=tr.querySelector('td.ev'),o=tr.querySelector('td.od');if(!e)return;var v=parseFloat(e.textContent),od=parseFloat(o&&o.textContent);if(v>=1){tr.dataset.ev='1';if(od<5)tr.dataset.pick='1';else delete tr.dataset.pick}else{delete tr.dataset.ev;delete tr.dataset.pick}})}
-new MutationObserver(function(){clearTimeout(window.__evt);window.__evt=setTimeout(f,200)}).observe(document.body,{subtree:true,characterData:true,childList:true});})();</script></body></html>
+new MutationObserver(function(){clearTimeout(window.__evt);window.__evt=setTimeout(f,200)}).observe(document.body,{subtree:true,characterData:true,childList:true});})();</script><script>setTimeout(()=>{try{sessionStorage.setItem('am-auto-y',scrollY)}catch(e){}location.reload();},600000);</script></body></html>
